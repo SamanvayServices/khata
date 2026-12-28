@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Set up your cash book site</title>
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f7e9e4);--p:light-dark(#fff6f3,#2a201c)}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif}main{max-width:720px;margin:auto;padding:36px 18px 80px}h1{font-size:40px;line-height:1.05;margin:0 0 12px}h2{font-size:23px;margin:38px 0 8px}li{margin:7px 0}pre{background:var(--p);padding:14px;border-radius:6px;overflow-x:auto;font-size:14px}code{background:var(--p);padding:1px 5px;border-radius:4px}pre code{padding:0}</style></head><body><main>
+<h1>Set up your cash book site</h1>
+<p>You do this once. You need a Google account for Firebase, which handles the login and keeps the records, and a Netlify account, which shows the website. Both have free plans. Menu names in their screens can change a little over time.</p>
+<h2>1. Create the login and database</h2><ol>
+<li>Open <a href="https://console.firebase.google.com">console.firebase.google.com</a> and create a project. Google Analytics is not needed.</li>
+<li>Go to <b>Security &gt; Authentication</b> and press Get started. Under <b>Sign-in method</b>, switch on <b>Email/Password</b> and save. Leave “Email link” off.</li>
+<li>Go to <b>Databases &amp; Storage &gt; Firestore</b> and press <b>Create database</b>. Choose the Standard edition, a location near you (<b>asia-south1</b> is Mumbai) and <b>production mode</b>. The location cannot be changed later.</li>
+<li>In Firestore, open the <b>Rules</b> tab, delete what is there, paste this and press <b>Publish</b>. It lets each person reach only their own records.
+<pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</code></pre></li></ol>
+<h2>2. Connect this folder to it</h2><ol>
+<li>On the project overview page, press the <b>Web</b> icon (or Add app, then Web), type any name and press <b>Register app</b>. Do not tick Firebase Hosting.</li>
+<li>Firebase shows some code. Copy only the part from <code>const firebaseConfig = {</code> to <code>};</code></li>
+<li>Open <code>config.js</code> from this folder in Notepad, replace the same part there, and save.</li></ol>
+<p>These details are meant to be visible in a website. Your records are protected by the login and the rules from step 1.</p>
+<h2>3. Try it on your computer</h2>
+<p>Double-click <code>index.html</code>, create an account and add one entry. If your browser blocks something that way, go straight to step 4 and try it there.</p>
+<h2>4. Put it on Netlify</h2><ol>
+<li>Sign in at <a href="https://app.netlify.com/drop">app.netlify.com/drop</a> and drag in this whole folder (unzipped).</li>
+<li>Open the address it gives you, ending in <code>netlify.app</code>, and sign in with the same email.</li>
+<li>To change the site later, drag the updated folder onto the same project’s deploys page. Your records are not affected.</li></ol>
+<h2>5. Add it to your phone</h2>
+<p>Open the Netlify address on the phone. On iPhone use Safari’s Share button, then Add to Home Screen. On Android use Chrome’s menu, then Add to Home screen or Install.</p>
+<h2>6. Close sign-ups</h2>
+<p>Anyone who knows the address can create their own empty account. They can never see yours. Once everyone who needs a login has one, go to <b>Authentication &gt; Settings &gt; User actions</b> in Firebase and switch off account creation.</p>
+<h2>Good to know</h2><ul>
+<li>Each login is a separate book. To use one book on several phones, sign in with the same email on each.</li>
+<li>Use Sign out in Setup on a shared device. It also removes the records kept on that device.</li>
+<li>Download your data once a month from Backup and keep the file safe.</li></ul>
+</main></body></html>
