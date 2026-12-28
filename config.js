@@ -1,10 +1,9 @@
-// STEP: replace everything below this line with the "const firebaseConfig = { ... };" block
-// that Firebase shows you (Project settings > Your apps). Paste only that block, nothing else.
 const firebaseConfig = {
-  apiKey: "PASTE-HERE",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBwG9vGTwaq6aBMCDEiQ4hY47UchLuTe10",
+  authDomain: "khata-e8149.firebaseapp.com",
+  projectId: "khata-e8149",
+  storageBucket: "khata-e8149.firebasestorage.app",
+  messagingSenderId: "514327114289",
+  appId: "1:514327114289:web:b3c06eb3944aae74eedb10",
+  measurementId: "G-09W16Y3YLD"
 };
